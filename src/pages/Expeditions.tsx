@@ -4,6 +4,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { expeditionZones, Campaign } from "@/data/expeditions";
 import portada from "@/assets/beagleport.png";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
 
 const Gallery = ({ photos, video, onClose }: { photos: string[]; video?: string[]; onClose: () => void }) => {
   const allMedia = [...(video || []), ...(photos || [])];
@@ -66,8 +67,14 @@ const Gallery = ({ photos, video, onClose }: { photos: string[]; video?: string[
 
 const Expeditions = () => {
   const { t, language } = useLanguage();
-  const [activeZone, setActiveZone] = useState(expeditionZones[0]);
-  const [gallery, setGallery] = useState<{ photos: string[]; video?: string[] } | null>(null);
+  const { zoneId, campaignId } = useParams();
+  const navigate = useNavigate();
+  const activeZone = expeditionZones.find((z) => z.id === zoneId) || expeditionZones[0];
+  const activeCampaign = activeZone.campaigns.find((c) => c.id === campaignId);
+  const gallery =
+  activeCampaign && (activeCampaign.photos?.length || activeCampaign.video?.length)
+    ? { photos: activeCampaign.photos || [], video: activeCampaign.video }
+    : null;
 
   return (
     <PageLayout>
@@ -88,7 +95,7 @@ const Expeditions = () => {
             {expeditionZones.map((zone) => (
               <div
                 key={zone.id}
-                onClick={() => setActiveZone(zone)}
+                onClick={() => navigate(`/expeditions/${zone.id}`)}
                 className={`cursor-pointer rounded-lg overflow-hidden border-2 transition-all ${activeZone.id === zone.id ? "border-turquoise" : "border-transparent"}`}
               >
                 <div className="h-48 bg-secondary flex items-center justify-center overflow-hidden">
@@ -120,7 +127,7 @@ const Expeditions = () => {
               {activeZone.campaigns.map((camp, i) => (
                 <div
                   key={i}
-                  onClick={() => (camp.photos?.length || camp.video?.length) && setGallery({ photos: camp.photos || [], video: camp.video })}
+                  onClick={() => (camp.photos?.length || camp.video?.length) && navigate(`/expeditions/${activeZone.id}/${camp.id}`)}
                   className={`bg-card border border-border rounded-lg overflow-hidden ${(camp.photos?.length || camp.video?.length) ? "cursor-pointer hover:shadow-lg transition-shadow" : ""}`}
                 >
                   <div className="h-48 bg-secondary flex items-center justify-center overflow-hidden relative group">
@@ -154,7 +161,7 @@ const Expeditions = () => {
           )}
         </div>
       </section>
-      {gallery && <Gallery photos={gallery.photos} video={gallery.video} onClose={() => setGallery(null)} />}
+      {gallery && <Gallery photos={gallery.photos} video={gallery.video} onClose={() => navigate(`/expeditions/${activeZone.id}`)} />}
     </PageLayout>
   );
 };
