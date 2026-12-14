@@ -68,6 +68,7 @@ export interface Campaign {
   img: string;
   photos?: string[];
   video?:string[];
+  id: string;
 }
 
 export interface ExpeditionZone {
@@ -86,6 +87,7 @@ export const expeditionZones: ExpeditionZone[] = [
     img: antartidaport,
     campaigns: [
       {
+        id:"Antartida25/26",
         title: "Campaña Antártica 2025/2026 - Base Carlini, Isla 25 de Mayo",
         titleEn: "Antarctic Expedition 2025/2026 - Carlini Station, King George Island",
         year: "2025-2026",
@@ -95,6 +97,7 @@ export const expeditionZones: ExpeditionZone[] = [
         photos: [ant26_1, ant26_2, ant26_3, ant26_4, ant26_5, ant26_6, ant26_7, ant26_8, ant26_9, ant26_10, ant26_11, ant26_12, ant26_13, ant26_14, ant26_15, ant26_16, ant26_17, ant26_18],
       },
       {
+        id:"Antartida23/24",
         title: "Campaña Antártica 2023/2024- Base Carlini, Isla 25 de Mayo",
         titleEn: "Antarctic Expedition 2025/2026 - Carlini Station, King George Island",
         year: "2023-2024",
@@ -112,6 +115,7 @@ export const expeditionZones: ExpeditionZone[] = [
     img: articport,
     campaigns: [
       {
+      id:"nochepolar",
       title: "Medusas en la oscuridad: ECOMARES en el Ártico durante la Noche Polar",
       titleEn: "Jellyfish in the Dark: ECOMARES in the Arctic during the Polar Night",
       year: "2026",
@@ -129,6 +133,7 @@ export const expeditionZones: ExpeditionZone[] = [
     img: beagle1,
     campaigns: [
       {
+        id:"Canalbeagle23",
         title: "Muestreo Canal Beagle 2023",
         titleEn: "Beagle Channel Sampling 2023",
         year: "2023",
@@ -138,6 +143,7 @@ export const expeditionZones: ExpeditionZone[] = [
         photos: [Beagle23_10, Beagle23_2, Beagle23_3, Beagle23_4, Beagle23_5, Beagle23_5, Beagle23_6, Beagle23_7, Beagle23_8, Beagle23_9],
       },
       {
+        id:"Canalbeagle24",
         title: "Muestreo Canal Beagle Febrero y Octubre 2024",
         titleEn: "Beagle Channel Sampling 2024 October and February",
         year: "2024",
