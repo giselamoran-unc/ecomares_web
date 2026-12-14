@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://www.ecomares.ar/</loc>
-  </url>
-
+  <url><loc>https://www.ecomares.ar/</loc></url>
+  <url><loc>https://www.ecomares.ar/about</loc></url>
+  <url><loc>https://www.ecomares.ar/team</loc></url>
+  <url><loc>https://www.ecomares.ar/research</loc></url>
+  <url><loc>https://www.ecomares.ar/expeditions</loc></url>
+  <url><loc>https://www.ecomares.ar/expeditions/antartida</loc></url>
+  <url><loc>https://www.ecomares.ar/expeditions/artico</loc></url>
+  <url><loc>https://www.ecomares.ar/expeditions/beagle</loc></url>
+  <url><loc>https://www.ecomares.ar/publications</loc></url>
+  <url><loc>https://www.ecomares.ar/outreach</loc></url>
+  <url><loc>https://www.ecomares.ar/collaborations</loc></url>
+  <url><loc>https://www.ecomares.ar/opportunities</loc></url>
+  <url><loc>https://www.ecomares.ar/contact</loc></url>
 </urlset>
