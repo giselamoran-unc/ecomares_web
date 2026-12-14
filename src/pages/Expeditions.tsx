@@ -142,9 +142,11 @@ const Expeditions = () => {
                     <h3 className="font-display text-lg font-semibold text-foreground mt-1">
                       {language === "en" && camp.titleEn ? camp.titleEn : camp.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-2 text-justify">
-                      {language === "en" && camp.descEn ? camp.descEn : camp.desc}
-                    </p>
+                                        <div className="mt-2 space-y-4">
+                      {(language === "en" && camp.descEn ? camp.descEn : camp.desc).split("\n\n").map((p, j) => (
+                        <p key={j} className="text-sm text-muted-foreground text-justify leading-relaxed">{p}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -152,7 +154,6 @@ const Expeditions = () => {
           )}
         </div>
       </section>
-
       {gallery && <Gallery photos={gallery.photos} video={gallery.video} onClose={() => setGallery(null)} />}
     </PageLayout>
   );
